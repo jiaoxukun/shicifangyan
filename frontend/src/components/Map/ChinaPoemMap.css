@@ -1,0 +1,131 @@
+.china-poem-map {
+  width: 100%;
+}
+
+.map-card {
+  min-height: 500px;
+  background-color: #F5F0E6;
+}
+
+.map-card .ant-card-body {
+  padding: 16px;
+  background-color: #F5F0E6;
+}
+
+.stats-card .ant-statistic-title {
+  font-size: 14px;
+  color: #666;
+}
+
+.stats-card .ant-statistic-content {
+  font-size: 24px;
+}
+
+.rank-card {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.rank-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.rank-item:hover {
+  background-color: #f5f5f5;
+}
+
+.rank-item.selected {
+  background-color: #e6f7ff;
+}
+
+.rank-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: bold;
+  margin-right: 12px;
+  background-color: #f0f0f0;
+  color: #666;
+}
+
+.rank-1 {
+  background-color: #ffd700;
+  color: #fff;
+}
+
+.rank-2 {
+  background-color: #c0c0c0;
+  color: #fff;
+}
+
+.rank-3 {
+  background-color: #cd7f32;
+  color: #fff;
+}
+
+.rank-name {
+  flex: 1;
+  font-size: 14px;
+  color: #333;
+}
+
+.rank-count {
+  font-size: 12px;
+  color: #999;
+}
+
+.location-list {
+  padding: 8px 16px;
+}
+
+.location-item {
+  display: flex;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px dashed #f0f0f0;
+}
+
+.location-item:last-child {
+  border-bottom: none;
+}
+
+.location-item .anticon {
+  margin-right: 8px;
+  color: #1890ff;
+}
+
+.location-item .location-count {
+  margin-left: auto;
+  font-size: 12px;
+  color: #999;
+}
+
+.location-item .location-count .anticon {
+  margin-left: 12px;
+  margin-right: 4px;
+}
+
+/* 地图动画效果 */
+.china-poem-map .echarts {
+  transition: all 0.3s ease;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .stats-card {
+    margin-top: 16px;
+  }
+
+  .rank-card {
+    max-height: 200px;
+  }
+}

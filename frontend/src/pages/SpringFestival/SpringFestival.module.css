@@ -1,0 +1,279 @@
+/* 春节活动页面样式 */
+
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #fff1f0 0%, #ffffff 50%, #f6ffed 100%);
+  padding-bottom: 60px;
+}
+
+/* 头部区域 */
+.header {
+  position: relative;
+  background: linear-gradient(135deg, #cf1322 0%, #e63946 50%, #ff6b6b 100%);
+  padding: 60px 24px 80px;
+  overflow: hidden;
+}
+
+.backBtn {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #fff;
+  border-radius: 20px;
+}
+
+.backBtn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: #fff;
+  color: #fff;
+}
+
+.headerContent {
+  maxWidth: 800px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.headerIcon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.headerTitle {
+  font-family: 'Kaiti', 'STKaiti', 'KaiTi', serif;
+  color: #fff !important;
+  font-size: 36px !important;
+  margin-bottom: 12px !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.headerSubtitle {
+  color: rgba(255, 255, 255, 0.95) !important;
+  font-size: 18px;
+}
+
+.headerDecorations {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  font-size: 32px;
+  opacity: 0.8;
+}
+
+.decorationFire {
+  color: #ffd700;
+  animation: flame 0.5s ease-in-out infinite alternate;
+}
+
+.decorationStar {
+  color: #fff;
+  animation: twinkle 1s ease-in-out infinite;
+}
+
+@keyframes flame {
+  0% { transform: scale(1) rotate(-5deg); }
+  100% { transform: scale(1.1) rotate(5deg); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* 活动说明卡片 */
+.introCard {
+  max-width: 1200px;
+  margin: -40px auto 24px;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(207, 19, 34, 0.15);
+  border: none;
+}
+
+.introText {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #666;
+}
+
+/* 统计数据 */
+.stats {
+  display: flex;
+  justify-content: space-around;
+  gap: 16px;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  background: linear-gradient(135deg, #fff1f0 0%, #ffccc7 100%);
+  border-radius: 12px;
+  min-width: 100px;
+}
+
+.statNumber {
+  font-size: 28px;
+  font-weight: bold;
+  color: #cf1322;
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: 13px;
+  color: #666;
+  margin-top: 4px;
+}
+
+/* 章节标题 */
+.sectionTitle {
+  max-width: 1200px;
+  margin: 40px auto 24px;
+  padding: 0 24px;
+}
+
+.sectionTitle h4 {
+  font-family: 'Kaiti', 'STKaiti', 'KaiTi', serif;
+  color: #cf1322 !important;
+  font-size: 24px !important;
+}
+
+/* 诗词卡片 */
+.poemCard {
+  border-radius: 16px !important;
+  border: none !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08) !important;
+  transition: all 0.3s ease !important;
+  height: 100%;
+}
+
+.poemCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 32px rgba(207, 19, 34, 0.2) !important;
+}
+
+.poemHeader {
+  margin-bottom: 12px;
+}
+
+.poemTitle {
+  font-family: 'Kaiti', 'STKaiti', 'KaiTi', serif;
+  color: #1a1a1a !important;
+  font-size: 22px !important;
+  margin-bottom: 4px !important;
+}
+
+.poemAuthor {
+  color: #999;
+  font-size: 13px;
+}
+
+.poemContent {
+  font-family: 'Kaiti', 'STKaiti', 'KaiTi', serif;
+  font-size: 15px !important;
+  line-height: 1.8 !important;
+  color: #666 !important;
+  margin-bottom: 16px !important;
+}
+
+.poemFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.recordBtn {
+  background: linear-gradient(135deg, #cf1322 0%, #e63946 100%) !important;
+  border-color: #cf1322 !important;
+  border-radius: 20px !important;
+  font-weight: 500;
+}
+
+.recordBtn:hover {
+  background: linear-gradient(135deg, #a01018 0%, #cf1322 100%) !important;
+  border-color: #a01018 !important;
+}
+
+/* 朗诵记录卡片 */
+.recordingCard {
+  border-radius: 12px !important;
+  border: 1px solid #ffccc7 !important;
+  background: linear-gradient(135deg, #fff7f7 0%, #fff 50%, #f6ffed 100%);
+}
+
+.recordingHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.recordingInfo {
+  color: #666;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.recordingActions {
+  display: flex;
+  gap: 8px;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .header {
+    padding: 48px 16px 60px;
+  }
+
+  .headerTitle {
+    font-size: 28px !important;
+  }
+
+  .headerSubtitle {
+    font-size: 15px;
+  }
+
+  .headerDecorations {
+    gap: 24px;
+    font-size: 24px;
+  }
+
+  .introCard {
+    margin: -24px 16px 24px;
+  }
+
+  .stats {
+    flex-direction: column;
+  }
+
+  .statItem {
+    flex-direction: row;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .poemFooter {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .recordBtn {
+    width: 100%;
+  }
+}

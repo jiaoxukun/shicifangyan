@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>方言唐诗 · 数字传承 - 2025版</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+        
+        :root {
+            --color-indigo: #2C3E50;
+            --color-scroll: #F8F5F0;
+            --color-vermilion: #E86C5D;
+            --color-dark-slate: #4A5F7A;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: var(--color-scroll);
+            color: #333;
+        }
+
+        .serif-font {
+            font-family: 'Noto Serif SC', serif;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(rgba(44, 62, 80, 0.7), rgba(44, 62, 80, 0.7)), url('/agent/placeholder.svg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .page-transition {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-vermilion);
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+<!-- 全局导航栏 -->
+<nav class="fixed top-0 w-full z-50 bg-[#2C3E50] text-white px-8 py-3 flex items-center justify-between shadow-lg">
+<div class="flex items-center space-x-3 cursor-pointer" onclick="showSection('home')">
+<span class="iconify text-3xl text-[#E86C5D]" data-icon="ri:ancient-gate-fill"></span>
+<div>
+<h1 class="serif-font font-bold text-xl leading-none">方言唐诗</h1>
+<p class="text-[10px] tracking-widest opacity-80 mt-1 uppercase">Digital Heritage</p>
+</div>
+</div>
+<div class="hidden md:flex space-x-10 items-center">
+<div class="relative group">
+<button class="nav-link relative py-2 flex items-center gap-1">📖 诗库 <span class="iconify" data-icon="ri:arrow-down-s-line"></span></button>
+<div class="absolute top-full left-0 hidden group-hover:block bg-white text-gray-800 shadow-xl rounded-md w-48 py-2 mt-1 border-t-4 border-[#2C3E50]">
+<a class="block px-4 py-2 hover:bg-gray-100" href="#" onclick="showSection('library')">智能检索</a>
+<a class="block px-4 py-2 hover:bg-gray-100" href="#">诗作浏览</a>
+<a class="block px-4 py-2 hover:bg-gray-100" href="#">可视化图谱</a>
+</div>
+</div>
+<div class="relative group">
+<button class="nav-link relative py-2 flex items-center gap-1">🎭 互动 <span class="iconify" data-icon="ri:arrow-down-s-line"></span></button>
+<div class="absolute top-full left-0 hidden group-hover:block bg-white text-gray-800 shadow-xl rounded-md w-48 py-2 mt-1 border-t-4 border-[#2C3E50]">
+<a class="block px-4 py-2 hover:bg-gray-100" href="#" onclick="showSection('workshop')">我的乡音诗</a>
+<a class="block px-4 py-2 hover:bg-gray-100" href="#">吟诵挑战</a>
+<a class="block px-4 py-2 hover:bg-gray-100" href="#">趣味测试</a>
+</div>
+</div>
+<div class="relative group">
+<button class="nav-link relative py-2 flex items-center gap-1">🧪 研究 <span class="iconify" data-icon="ri:arrow-down-s-line"></span></button>
+<div class="absolute top-full left-0 hidden group-hover:block bg-white text-gray-800 shadow-xl rounded-md w-48 py-2 mt-1 border-t-4 border-[#2C3E50]">
+<a class="block px-4 py-2 hover:bg-gray-100" href="#" onclick="showSection('research')">数据导出</a>
+<a class="block px-4 py-2 hover:bg-gray-100" href="#">词汇分析</a>
+</div>
+</div>
+</div>
+<div class="flex items-center space-x-6">
+<div class="hidden lg:flex items-center bg-white/10 px-3 py-1.5 rounded-full border border-white/20">
+<span class="iconify text-gray-300" data-icon="ri:search-line"></span>
+<input class="bg-transparent border-none outline-none px-2 text-sm w-32 focus:w-48 transition-all" placeholder="搜诗歌、方言..." type="text"/>
+</div>
+<span class="iconify text-2xl cursor-pointer hover:text-[#E86C5D]" data-icon="ri:user-3-line"></span>
+</div>
+</nav>
+<!-- 首页 SECTION -->
+<main class="page-transition pt-16" id="section-home">
+<!-- Hero Section -->
+<section class="h-[80vh] hero-gradient flex items-center justify-center text-center text-white relative">
+<div class="max-w-4xl px-4">
+<h2 class="serif-font text-6xl md:text-7xl mb-6 tracking-wide drop-shadow-2xl">听见唐诗的乡音</h2>
+<p class="text-xl md:text-2xl mb-10 font-light tracking-widest opacity-90">横跨千年的韵律，以你的家乡话重新唤醒</p>
+<div class="flex flex-col md:flex-row gap-4 justify-center">
+<button class="bg-[#E86C5D] hover:bg-[#d45d4e] px-10 py-4 rounded-md text-lg font-bold transition-all shadow-lg hover:scale-105 active:scale-95" onclick="showSection('workshop')">体验乡音诗</button>
+<button class="border-2 border-white/50 backdrop-blur-sm hover:bg-white/10 px-10 py-4 rounded-md text-lg font-bold transition-all" onclick="showSection('library')">开启学术探索</button>
+</div>
+</div>
+<div class="absolute bottom-10 animate-bounce text-2xl opacity-60">
+<span class="iconify" data-icon="ri:arrow-down-double-line"></span>
+</div>
+</section>
+<!-- 核心价值展示区 -->
+<section class="max-w-7xl mx-auto px-8 py-24">
+<div class="grid md:grid-cols-3 gap-12">
+<div class="group bg-white p-10 rounded-xl shadow-md hover:shadow-2xl transition-all duration-300 border-t-8 border-[#2C3E50]">
+<div class="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center mb-6 group-hover:bg-[#2C3E50] transition-colors">
+<span class="iconify text-3xl group-hover:text-white" data-icon="ri:database-2-line"></span>
+</div>
+<h3 class="serif-font text-2xl mb-4 font-bold">权威诗库</h3>
+<p class="text-gray-600 leading-relaxed text-sm">收录全唐诗篇章，由顶尖学者进行方言转写校对。支持多维度检索，涵盖韵律、格律与方言演变数据。</p>
+</div>
+<div class="group bg-white p-10 rounded-xl shadow-md hover:shadow-2xl transition-all duration-300 border-t-8 border-[#E86C5D]">
+<div class="w-16 h-16 bg-gray-50 rounded-lg flex items-center justify-center mb-6 group-hover:bg-[#E86C5D] transition-colors">
+<span class="iconify text-3xl group-hover:text-white" data-icon="ri:creative-commons-by-line"></span>
+</div>
+<h3 class="serif-font text-2xl mb-4 font-bold">趣味互动</h3>
+<p class="text-gray-600 leading-relaxed text-sm">独创“乡音诗”合成引擎，生成属于你个人定制的音画名片。在吟诵挑战中寻找跨越地域的共鸣。</p>
+</div>
+<div class="group bg-white p-10 rounded-xl shadow-md hover:shadow-2xl transition-all duration-300 border-t-8 border-emerald-600">
+<div class="w-16 h-16 bg-gray-50 rounded-lg flex items-center justify-center mb-6 group-hover:bg-emerald-600 transition-colors">
+<span class="iconify text-3xl group-hover:text-white" data-icon="ri:microscope-line"></span>
+</div>
+<h3 class="serif-font text-2xl mb-4 font-bold">研究赋能</h3>
+<p class="text-gray-600 leading-relaxed text-sm">提供专业级音频降噪、语料导出工具。支持可视化拓扑图分析，协助语言学者进行地理语言学研究。</p>
+</div>
+</div>
+</section>
+</main>
+<!-- 诗作详情页 SECTION -->
+<main class="hidden page-transition pt-24 px-8 pb-16 max-w-7xl mx-auto" id="section-library">
+<div class="flex flex-col lg:flex-row gap-8">
+<!-- 左侧核心内容 -->
+<div class="lg:w-2/3 space-y-6">
+<div class="bg-white p-12 rounded-xl shadow-sm border border-gray-100">
+<div class="flex justify-between items-start mb-10">
+<div>
+<span class="inline-block px-3 py-1 bg-gray-100 text-xs text-[#4A5F7A] mb-3 font-medium">编号: T0042 · 五言绝句</span>
+<h2 class="serif-font text-5xl font-bold text-[#5D4037]">静夜思</h2>
+<p class="text-gray-500 mt-2 text-lg">李白 · 唐</p>
+</div>
+<div class="flex space-x-2">
+<button class="p-2 hover:bg-gray-100 rounded-full transition-colors"><span class="iconify text-xl" data-icon="ri:share-line"></span></button>
+<button class="p-2 hover:bg-gray-100 rounded-full transition-colors"><span class="iconify text-xl" data-icon="ri:heart-line"></span></button>
+</div>
+</div>
+<!-- 诗文主展示区 -->
+<div class="flex flex-col items-center py-12 border-y border-gray-50">
+<div class="space-y-8 text-center">
+<div class="group relative">
+<p class="serif-font text-3xl font-medium tracking-[0.2em] text-[#5D4037]">床前明月光，</p>
+<span class="absolute -right-24 top-1/2 -translate-y-1/2 text-xs bg-[#E86C5D]/10 text-[#E86C5D] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">中古音: d͡zɨaŋ-zén</span>
+</div>
+<div class="group relative">
+<p class="serif-font text-3xl font-medium tracking-[0.2em] text-[#5D4037]">疑是地上霜。</p>
+</div>
+<div class="group relative">
+<p class="serif-font text-3xl font-medium tracking-[0.2em] text-[#5D4037]">举头望明月，</p>
+</div>
+<div class="group relative">
+<p class="serif-font text-3xl font-medium tracking-[0.2em] text-[#5D4037]">低头思故乡。</p>
+</div>
+</div>
+</div>
+<!-- 方言转写 Tabs -->
+<div class="mt-10">
+<div class="flex space-x-6 border-b border-gray-200">
+<button class="px-4 py-2 border-b-2 border-[#E86C5D] text-[#E86C5D] font-bold">粤语 (Cantonese)</button>
+<button class="px-4 py-2 text-gray-500 hover:text-gray-700">吴语 (Wu)</button>
+<button class="px-4 py-2 text-gray-500 hover:text-gray-700">闽南语 (Hokkien)</button>
+</div>
+<div class="py-6 space-y-4">
+<div class="flex gap-4 p-4 bg-gray-50 rounded-lg">
+<div class="bg-[#2C3E50] text-white px-2 py-1 rounded text-xs self-start">转写</div>
+<div class="font-mono text-gray-700 leading-relaxed">
+                                    cong4 cin4 ming4 jyut6 gwong1,<br/>
+                                    ji4 si6 dei6 soeng6 soeng1.<br/>
+                                    geoi2 tau4 mong6 ming4 jyut6,<br/>
+                                    dai1 tau4 si1 gu3 hoeng1.
+                                </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 右侧边栏 -->
+<div class="lg:w-1/3 space-y-6">
+<!-- 吟诵播放器 -->
+<div class="bg-[#2C3E50] p-6 rounded-xl text-white shadow-lg sticky top-24">
+<h4 class="serif-font text-xl mb-4 border-l-4 border-[#E86C5D] pl-3">方言吟诵</h4>
+<div class="flex items-center gap-4 mb-6">
+<img alt="Recitation portrait" class="w-16 h-16 rounded-full object-cover ring-2 ring-white/20" id="img1" src="https://modao.cc/agent-py/media/generated_images/2025-12-24/266e51bff068486784d2600cd0c26b24.jpg"/>
+<div>
+<p class="font-bold">卢德宏 教授</p>
+<p class="text-xs text-white/60">粤语 · 广府片</p>
+</div>
+</div>
+<!-- 简易播放器 -->
+<div class="space-y-3">
+<div class="h-2 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-[#E86C5D] w-1/3"></div>
+</div>
+<div class="flex justify-between text-[10px] text-white/40">
+<span>00:15</span>
+<span>00:48</span>
+</div>
+<div class="flex justify-center items-center gap-6">
+<span class="iconify text-xl cursor-pointer" data-icon="ri:skip-back-fill"></span>
+<span class="iconify text-5xl cursor-pointer text-[#E86C5D] hover:scale-110 transition-transform" data-icon="ri:play-circle-fill"></span>
+<span class="iconify text-xl cursor-pointer" data-icon="ri:skip-forward-fill"></span>
+</div>
+</div>
+</div>
+<!-- 可视化图谱简示 -->
+<div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 h-[300px]">
+<h4 class="serif-font text-lg mb-4 text-[#2C3E50]">古今音韵关联</h4>
+<div class="w-full h-[200px]" id="miniChart"></div>
+</div>
+</div>
+</div>
+</main>
+<!-- 互动工坊 SECTION -->
+<main class="hidden page-transition pt-24 px-8 pb-16 max-w-5xl mx-auto" id="section-workshop">
+<div class="text-center mb-12">
+<h2 class="serif-font text-4xl font-bold mb-4">我的乡音诗</h2>
+<p class="text-gray-500">挑选心爱之作，注入故乡声音，定制专属视觉名片</p>
+</div>
+<div class="bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row h-full">
+<!-- 左侧编辑区 -->
+<div class="md:w-1/2 p-8 border-r border-gray-100 bg-gray-50/50">
+<div class="space-y-8">
+<div>
+<label class="block text-sm font-bold text-gray-700 mb-3">1. 选择诗作</label>
+<select class="w-full bg-white border border-gray-200 p-3 rounded-lg outline-none focus:border-[#E86C5D]">
+<option>静夜思 · 李白</option>
+<option>春晓 · 孟浩然</option>
+<option>登鹳雀楼 · 王之涣</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-bold text-gray-700 mb-3">2. 匹配方言音色</label>
+<div class="grid grid-cols-2 gap-3">
+<button class="bg-white border-2 border-[#E86C5D] text-[#E86C5D] p-3 rounded-lg font-medium flex items-center justify-between">
+                                粤语-清越 <span>✓</span>
+</button>
+<button class="bg-white border border-gray-200 p-3 rounded-lg text-gray-600 hover:border-[#E86C5D] transition-all">
+                                蜀语-宏大
+                            </button>
+<button class="bg-white border border-gray-200 p-3 rounded-lg text-gray-600 hover:border-[#E86C5D] transition-all">
+                                闽语-婉约
+                            </button>
+<button class="bg-white border border-gray-200 p-3 rounded-lg text-gray-600 hover:border-[#E86C5D] transition-all">
+                                自定义上传
+                            </button>
+</div>
+</div>
+<div>
+<label class="block text-sm font-bold text-gray-700 mb-3">3. 视觉风格</label>
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded-full border-4 border-white shadow-sm cursor-pointer bg-gradient-to-br from-indigo-500 to-purple-500"></div>
+<div class="w-12 h-12 rounded-full border-4 border-white shadow-sm cursor-pointer bg-[#F8F5F0]"></div>
+<div class="w-12 h-12 rounded-full border-4 border-[#E86C5D] shadow-sm cursor-pointer bg-[#2C3E50]"></div>
+</div>
+</div>
+<button class="w-full bg-[#E86C5D] text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-[#d45d4e] transition-all transform active:scale-95 shadow-lg">
+<span class="iconify" data-icon="ri:magic-line"></span> 立即生成乡音卡片
+                    </button>
+</div>
+</div>
+<!-- 右侧预览区 -->
+<div class="md:w-1/2 p-12 flex items-center justify-center bg-zinc-100">
+<div class="w-[300px] h-[520px] bg-[#2C3E50] rounded-2xl shadow-2xl relative p-8 flex flex-col justify-between overflow-hidden text-[#F8F5F0]" id="previewCard">
+<!-- 背景装饰 -->
+<div class="absolute -right-20 -top-20 w-60 h-60 bg-white opacity-5 rounded-full"></div>
+<div class="z-10">
+<h4 class="serif-font text-3xl mb-1">静夜思</h4>
+<p class="text-xs opacity-60 tracking-widest mb-10">THE QUIET NIGHT THOUGHTS</p>
+<div class="space-y-4 serif-font text-lg tracking-widest leading-relaxed">
+<p>床前明月光，</p>
+<p>疑是地上霜。</p>
+<p>举头望明月，</p>
+<p>低头思故乡。</p>
+</div>
+</div>
+<div class="z-10 flex border-t border-white/10 pt-6 items-center gap-4">
+<img alt="App QR" class="w-12 h-12 rounded-md" id="img2" src="https://modao.cc/agent-py/media/generated_images/2025-12-24/086f285d1db44b909ab93eac506f400c.jpg"/>
+<div class="text-[10px] opacity-70">
+<p>方言传音 · 岁月回响</p>
+<p class="mt-1">由 <b>乡音诗坊</b> 互动生成</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- 研究工具 SECTION -->
+<main class="hidden page-transition pt-24 px-8 pb-16 max-w-7xl mx-auto" id="section-research">
+<div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="serif-font text-3xl font-bold text-[#2C3E50]">数据资产导出</h2>
+<p class="text-gray-500 mt-2">支持按照库、地域或流派批量导出高保真音频与方言结构化数据</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-white border border-gray-200 rounded-md text-sm flex items-center gap-2 hover:bg-gray-50 font-medium"><span class="iconify" data-icon="ri:filter-3-line"></span> 全部筛选</button>
+<button class="px-6 py-2 bg-[#E86C5D] text-white rounded-md text-sm font-bold shadow-md hover:bg-[#d45d4e]">批量下载 (0)</button>
+</div>
+</div>
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+<table class="w-full text-left">
+<thead class="bg-gray-50 border-b border-gray-200">
+<tr>
+<th class="px-6 py-4 font-bold text-sm text-gray-700">数据集名称</th>
+<th class="px-6 py-4 font-bold text-sm text-gray-700">所属语群</th>
+<th class="px-6 py-4 font-bold text-sm text-gray-700">资源格式</th>
+<th class="px-6 py-4 font-bold text-sm text-gray-700">大小</th>
+<th class="px-6 py-4 font-bold text-sm text-gray-700">最后更新</th>
+<th class="px-6 py-4 font-bold text-sm text-gray-700">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-100">
+<tr class="hover:bg-gray-50 transition-colors">
+<td class="px-6 py-4 text-sm font-medium">全唐诗 · 广府片核心语料库</td>
+<td class="px-6 py-4 text-sm text-gray-600">粤语</td>
+<td class="px-6 py-4 text-sm text-gray-600 flex gap-2">
+<span class="px-2 py-0.5 bg-blue-50 text-blue-600 rounded text-[10px]">JSON</span>
+<span class="px-2 py-0.5 bg-green-50 text-green-600 rounded text-[10px]">WAV</span>
+</td>
+<td class="px-6 py-4 text-sm text-gray-600">1.2 GB</td>
+<td class="px-6 py-4 text-sm text-gray-600">2025-12-20</td>
+<td class="px-6 py-4"><button class="text-[#E86C5D] font-bold text-sm hover:underline">下载数据</button></td>
+</tr>
+<tr class="hover:bg-gray-50 transition-colors">
+<td class="px-6 py-4 text-sm font-medium">李白诗作全集 · 江淮官话版</td>
+<td class="px-6 py-4 text-sm text-gray-600">官话</td>
+<td class="px-6 py-4 text-sm text-gray-600 flex gap-2">
+<span class="px-2 py-0.5 bg-blue-50 text-blue-600 rounded text-[10px]">JSON</span>
+<span class="px-2 py-0.5 bg-orange-50 text-orange-600 rounded text-[10px]">CSV</span>
+</td>
+<td class="px-6 py-4 text-sm text-gray-600">450 MB</td>
+<td class="px-6 py-4 text-sm text-gray-600">2025-11-15</td>
+<td class="px-6 py-4"><button class="text-[#E86C5D] font-bold text-sm hover:underline">下载数据</button></td>
+</tr>
+<tr class="hover:bg-gray-50 transition-colors">
+<td class="px-6 py-4 text-sm font-medium">中古音韵对比分析及IPA映射表</td>
+<td class="px-6 py-4 text-sm text-gray-600">综合</td>
+<td class="px-6 py-4 text-sm text-gray-600 flex gap-2">
+<span class="px-2 py-0.5 bg-purple-50 text-purple-600 rounded text-[10px]">XLSX</span>
+</td>
+<td class="px-6 py-4 text-sm text-gray-600">12 MB</td>
+<td class="px-6 py-4 text-sm text-gray-600">2025-12-05</td>
+<td class="px-6 py-4"><button class="text-[#E86C5D] font-bold text-sm hover:underline">下载数据</button></td>
+</tr>
+<tr class="hover:bg-gray-50 transition-colors">
+<td class="px-6 py-4 text-sm font-medium">盛唐山水派诗篇 · 闽南方言吟诵</td>
+<td class="px-6 py-4 text-sm text-gray-600">闽语</td>
+<td class="px-6 py-4 text-sm text-gray-600 flex gap-2">
+<span class="px-2 py-0.5 bg-green-50 text-green-600 rounded text-[10px]">WAV</span>
+<span class="px-2 py-0.5 bg-blue-50 text-blue-600 rounded text-[10px]">JSON</span>
+</td>
+<td class="px-6 py-4 text-sm text-gray-600">3.8 GB</td>
+<td class="px-6 py-4 text-sm text-gray-600">2025-12-18</td>
+<td class="px-6 py-4"><button class="text-[#E86C5D] font-bold text-sm hover:underline">下载数据</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+</main>
+<!-- 页脚 -->
+<footer class="bg-white border-t border-gray-200 pt-16 pb-8 px-8">
+<div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-12">
+<div class="col-span-1">
+<div class="flex items-center space-x-2 mb-6">
+<span class="iconify text-2xl text-[#E86C5D]" data-icon="ri:ancient-gate-fill"></span>
+<span class="serif-font font-bold text-xl">方言唐诗</span>
+</div>
+<p class="text-gray-500 text-sm leading-relaxed">
+                    致力于整合语言学研究与数字交互技术，为全球学习者提供最具文化底蕴的诗词学习媒介。
+                </p>
+<div class="flex space-x-4 mt-6">
+<span class="iconify text-gray-400 hover:text-[#2C3E50] cursor-pointer" data-icon="ri:wechat-fill"></span>
+<span class="iconify text-gray-400 hover:text-[#2C3E50] cursor-pointer" data-icon="ri:weibo-fill"></span>
+<span class="iconify text-gray-400 hover:text-[#2C3E50] cursor-pointer" data-icon="ri:github-fill"></span>
+</div>
+</div>
+<div>
+<h5 class="font-bold mb-6">核心板块</h5>
+<ul class="space-y-3 text-sm text-gray-500">
+<li><a class="hover:text-[#E86C5D]" href="#">全球方言地图</a></li>
+<li><a class="hover:text-[#E86C5D]" href="#">中古音库</a></li>
+<li><a class="hover:text-[#E86C5D]" href="#">AI辅助录制</a></li>
+<li><a class="hover:text-[#E86C5D]" href="#">学者贡献计划</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold mb-6">学术单位</h5>
+<ul class="space-y-3 text-sm text-gray-500">
+<li>国家语言文字工作委员会</li>
+<li>各地方言研究所</li>
+<li>数字人文研究中心</li>
+<li>传统文化数字化实验室</li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold mb-6">加入订阅</h5>
+<p class="text-sm text-gray-500 mb-4">第一时间获取新录入方言及研究成果。</p>
+<div class="flex">
+<input class="bg-gray-50 border border-gray-200 px-3 py-2 text-sm rounded-l-md w-full outline-none focus:border-[#2C3E50]" placeholder="Email Address" type="text"/>
+<button class="bg-[#2C3E50] text-white px-4 py-2 rounded-r-md text-sm">订阅</button>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto border-t border-gray-100 pt-8 text-center text-gray-400 text-xs">
+<p>© 2025 方言唐诗数字传承平台 · 保护非物质文化遗产 · 京ICP备00000000号-1</p>
+</div>
+</footer>
+<script>
+        // 导航切换逻辑
+        function showSection(sectionId) {
+            const sections = ['home', 'library', 'workshop', 'research'];
+            sections.forEach(id => {
+                document.getElementById('section-' + id).classList.add('hidden');
+            });
+            document.getElementById('section-' + sectionId).classList.remove('hidden');
+            window.scrollTo(0,0);
+            
+            if (sectionId === 'library') {
+                initChart();
+            }
+        }
+
+        // 图表初始化
+        function initChart() {
+            const chartDom = document.getElementById('miniChart');
+            const myChart = echarts.init(chartDom);
+            const option = {
+                radar: {
+                    indicator: [
+                        { name: '平仄', max: 100 },
+                        { name: '入声保留', max: 100 },
+                        { name: '重唇音', max: 100 },
+                        { name: '唇齿音', max: 100 },
+                        { name: '古韵保留', max: 100 }
+                    ],
+                    splitArea: { show: false },
+                    axisLine: { lineStyle: { color: '#E5E7EB' } }
+                },
+                series: [{
+                    type: 'radar',
+                    data: [
+                        {
+                            value: [85, 95, 70, 80, 90],
+                            name: '粤语指标',
+                            itemStyle: { color: '#E86C5D' },
+                            areaStyle: { opacity: 0.3 }
+                        }
+                    ]
+                }],
+                textStyle: { fontFamily: 'Noto Sans SC' }
+            };
+            myChart.setOption(option);
+        }
+
+        // 页面初始化时根据URL或其他逻辑显示相应内容
+        window.addEventListener('load', () => {
+            // 默认首页
+        });
+    </script>
+</body>
+</html>

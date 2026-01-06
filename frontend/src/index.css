@@ -1,0 +1,131 @@
+/* 诗词方言 - 全局样式 */
+
+:root {
+  /* 主色调 - 朱砂红 */
+  --color-primary: #8B0000;
+  --color-primary-light: #C41E3A;
+  --color-primary-dark: #5C0000;
+
+  /* 辅助色 */
+  --color-ink: #1A1A1A;
+  --color-paper: #F5F0E6;
+  --color-indigo: #3E4E6C;
+  --color-gold: #D4AF37;
+
+  /* 方言标识色 */
+  --color-mandarin: #4CAF50;
+  --color-cantonese: #FF9800;
+  --color-wu: #2196F3;
+  --color-minnan: #9C27B0;
+  --color-sichuan: #E91E63;
+  --color-dongbei: #795548;
+
+  /* 字体 */
+  --font-title: 'Source Han Serif SC', 'Noto Serif SC', serif;
+  --font-body: 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-paper);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-light);
+}
+
+/* 页面过渡动画 */
+.page-transition-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-transition-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms, transform 300ms;
+}
+
+/* 卡片悬停效果 */
+.poem-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 32px rgba(139, 0, 0, 0.15);
+}
+
+/* 按钮点击反馈 */
+.btn:active {
+  transform: scale(0.95);
+}
+
+/* 字体设置 */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-title);
+  font-weight: 600;
+}
+
+/* 链接样式 */
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+a:hover {
+  color: var(--color-primary-light);
+}
+
+/* 诗词文本样式 */
+.poem-text {
+  font-family: var(--font-title);
+  line-height: 2;
+  letter-spacing: 0.1em;
+}
+
+/* 水墨背景效果 */
+.ink-background {
+  background: linear-gradient(135deg, #F5F0E6 0%, #E8E0D0 50%, #F5F0E6 100%);
+}
+
+/* 古典边框 */
+.classic-border {
+  border: 2px solid var(--color-primary);
+  border-radius: 4px;
+  padding: 16px;
+  position: relative;
+}
+
+.classic-border::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border: 1px solid var(--color-gold);
+  pointer-events: none;
+}
