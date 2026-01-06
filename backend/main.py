@@ -400,10 +400,11 @@ app = FastAPI(
     version="1.0.0",
 )
 
-# CORS
+# CORS 配置
+ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS", "*").split(",")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -3514,4 +3515,6 @@ if DATABASE_AVAILABLE:
 # ========== 启动 ==========
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    SERVER_HOST = os.getenv("SERVER_HOST", "0.0.0.0")
+    SERVER_PORT = int(os.getenv("SERVER_PORT", "8000"))
+    uvicorn.run(app, host=SERVER_HOST, port=SERVER_PORT)

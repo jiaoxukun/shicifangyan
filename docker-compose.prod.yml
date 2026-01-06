@@ -1,0 +1,36 @@
+# ========== 生产环境 Docker Compose ==========
+version: '3.8'
+
+services:
+  frontend:
+    image: shicifangyan-frontend:latest
+    container_name: shicifangyan-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - shicifangyan-net
+
+  backend:
+    image: shicifangyan-backend:latest
+    container_name: shicifangyan-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - SERVER_HOST=0.0.0.0
+      - SERVER_PORT=8000
+      - ALLOWED_ORIGINS=https://your-domain.com,https://www.your-domain.com
+    env_file:
+      - ./backend/.env
+    volumes:
+      - ./backend/uploads:/app/uploads
+      - ./backend/static:/app/static
+    restart: unless-stopped
+    networks:
+      - shicifangyan-net
+
+networks:
+  shicifangyan-net:
+    driver: bridge
